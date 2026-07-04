@@ -25,13 +25,24 @@ if env_file.exists():
 
 SECRET_KEY = os.environ.get("SECRET_KEY", "") or "django-insecure-dev-key-change-me-in-production"
 
+# Headless engine API (/api/v1/) — disabled unless a key is set.
+ENGINE_API_KEY = os.environ.get("ENGINE_API_KEY", "")
+
 DEBUG = os.environ.get("DEBUG", "True").lower() in ("true", "1", "yes")
+
+_extra_hosts = [
+    h.strip()
+    for h in os.environ.get("EXTRA_ALLOWED_HOSTS", "").split(",")
+    if h.strip()
+]
 
 ALLOWED_HOSTS = [
     "localhost",
     "127.0.0.1",
     "0.0.0.0",
     "respectaso.private",
+    # ngrok / tunnel hosts added via EXTRA_ALLOWED_HOSTS env var
+    *_extra_hosts,
 ]
 
 INSTALLED_APPS = [

@@ -1,0 +1,23 @@
+# Fly.io config for the ASOStack iOS engine (RespectASO fork)
+app = "asostack-engine"
+primary_region = "iad"
+
+[env]
+  DEBUG = "False"
+  EXTRA_ALLOWED_HOSTS = "asostack-engine.fly.dev"
+
+[[mounts]]
+  source = "aso_data"
+  destination = "/app/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Scale to zero when idle — you only pay while requests are being served
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"

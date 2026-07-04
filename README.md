@@ -1,4 +1,18 @@
-# RespectASO
+# RespectASO — ASOStack fork
+
+> **This is a fork of [respectlytics/respectaso](https://github.com/respectlytics/respectaso)** used as the iOS
+> keyword-scoring engine behind [ASOStack](https://asostack.com). It is published under the same
+> [AGPL-3.0 license](LICENSE) in compliance with section 13 (network use).
+>
+> **Modifications in this fork** (vs. upstream):
+> - `aso/api_urls.py`, `aso/api_views.py` — a headless JSON API (`/api/v1/`) with `X-API-Key` auth
+>   (`ENGINE_API_KEY` env var; the API is disabled when unset)
+> - `core/settings.py` — `ENGINE_API_KEY` + `EXTRA_ALLOWED_HOSTS` env vars
+> - `fly.toml`, `docker-compose.override.yml` — Fly.io / local container deployment config
+> - `aso/tests/test_api.py` — tests for the API layer
+>
+> All credit for the scoring methodology goes to the upstream authors. Original README below.
+
 
 <p align="center">
   <img src="desktop/assets/RespectASO.iconset/icon_256x256.png" alt="RespectASO" width="128">

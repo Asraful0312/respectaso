@@ -1,0 +1,8 @@
+services:
+  web:
+    ports: !override
+      - "9090:8080"
+    environment:
+      - ENGINE_API_KEY=${ENGINE_API_KEY:-dev-engine-key-local-only}
+      # Add your ngrok host here, e.g.: EXTRA_ALLOWED_HOSTS=abc123.ngrok-free.app
+      - EXTRA_ALLOWED_HOSTS=${EXTRA_ALLOWED_HOSTS:-}
